@@ -41,6 +41,7 @@ cookie-keeper/
 │   ├── audit.js         cookie audit logic
 │   ├── browser-api.js   cross-browser API shim
 │   └── trackers.js      known tracker classification
+├── tests/              unit suites (audit · browser-api)
 └── tools/              load-test.mjs · make-icons.sh
 ```
 
@@ -53,6 +54,20 @@ No build step — it's plain files:
 3. **Load unpacked** → select this folder
 
 Works in Chrome, Edge, Brave and Vivaldi. After editing code, press the ↻ reload icon on the extensions page.
+
+## Tests
+
+From a fresh clone, with Node.js and a Chromium-family browser installed — no setup, the dependencies bootstrap themselves:
+
+```sh
+node tools/load-test.mjs vivaldi   # end-to-end: loads the extension into a real browser
+node tests/test_audit.mjs          # unit tests for lib/audit.js
+node tests/test_browser_api.mjs    # unit tests for lib/browser-api.js (uses jsdom)
+```
+
+The load test plants a known jar of 48 cookies, opens the dashboard and checks what it reports and what it deletes. Pass the browser binary as the first argument (`vivaldi`, `google-chrome`, `chromium`, …); it defaults to `vivaldi` and runs headless, writing screenshots to `/tmp/si-shots`.
+
+`ws` and `jsdom` are declared in `package.json`; if `node_modules` is missing, the suites install them on demand (`npm install --no-save`), so a bare clone runs as-is. `node_modules` is never committed.
 
 ## Privacy
 

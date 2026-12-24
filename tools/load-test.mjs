@@ -8,13 +8,26 @@
  * chrome.permissions.request hangs in headless Chromium. The shipped manifest is
  * asserted separately, so this cannot hide a regression in the real one.
  */
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, readFileSync, readdirSync, mkdirSync, copyFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { WebSocket } from "ws";
 
 const BIN = process.argv[2] || "vivaldi";
 const EXT = resolve(new URL("..", import.meta.url).pathname);
+
+// `ws` is the one dependency (declared in package.json). A fresh clone has no
+// node_modules, so install the declared dependencies on demand — this test must
+// run from a bare clone with nothing but Node.js and a browser.
+let wsMod;
+try { wsMod = await import("ws"); }
+catch (e) {
+  if (e && e.code !== "ERR_MODULE_NOT_FOUND") throw e;
+  console.log("   ws is not installed — installing dependencies (npm install --no-save)");
+  const r = spawnSync("npm", ["install", "--no-save", "--no-audit", "--no-fund"], { cwd: EXT, stdio: "inherit" });
+  if (r.status !== 0) { console.log("FAIL  npm install failed — cannot run the load test"); process.exit(1); }
+  wsMod = await import("ws");
+}
+const { WebSocket } = wsMod;
 const PORT = 9500 + Math.floor(Math.random() * 400);     // a unique port per run: no stale bind
 const profile = mkdtempSync("/tmp/ck-prof-");          // NOT tmpdir(): see the skill
 let child = null;                                      // declared before the spawn: `let` is hoisted, not usable
