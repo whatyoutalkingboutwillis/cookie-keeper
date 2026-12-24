@@ -7,3 +7,7 @@
 .DS_Store
 Thumbs.db
 *.swp
+
+# Dependency folders (never commit; install locally)
+node_modules/
+tools/node_modules

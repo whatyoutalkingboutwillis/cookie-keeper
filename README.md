@@ -37,10 +37,11 @@ cookie-keeper/
 ├── manifest.json       MV3, minimal permissions
 ├── background.js       service worker
 ├── dashboard.html/.css/.js  the full-page dashboard
-└── lib/
-    ├── audit.js         cookie audit logic
-    ├── browser-api.js   cross-browser API shim
-    └── trackers.js      known tracker classification
+├── lib/
+│   ├── audit.js         cookie audit logic
+│   ├── browser-api.js   cross-browser API shim
+│   └── trackers.js      known tracker classification
+└── tools/              load-test.mjs · make-icons.sh
 ```
 
 ## Install
