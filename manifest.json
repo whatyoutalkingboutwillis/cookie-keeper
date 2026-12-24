@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Cookie Keeper",
+  "version": "1.1.3",
+  "description": "See every cookie you have, understand which ones are working against you, and delete them \u2014 locally, with the evidence shown.",
+  "action": {
+    "default_title": "Delete this site's cookies (right-click for options)",
+    "default_icon": {
+      "16": "icons/white-16.png",
+      "48": "icons/white-48.png",
+      "128": "icons/white-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "favicon",
+    "contextMenus",
+    "storage"
+  ],
+  "optional_permissions": [
+    "cookies",
+    "history"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/white-16.png",
+    "48": "icons/white-48.png",
+    "128": "icons/white-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cookie-keeper@raidel.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

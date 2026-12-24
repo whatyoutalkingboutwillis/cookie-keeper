@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark light">
+  <title>Cookie Keeper</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">CK</span>
+      <div>
+        <h1>Cookie Keeper</h1>
+        <p class="muted" id="subtitle">Your cookies, and what is actually known about each one.</p>
+      </div>
+    </div>
+    <div class="tools">
+      <label class="tools-select" title="What a plain click on the toolbar icon does">
+        <span class="muted small">Icon click</span>
+        <select id="iconClick">
+          <option value="delete">Delete this site's cookies</option>
+          <option value="dashboard">Open this dashboard</option>
+        </select>
+      </label>
+      <button class="btn" id="analyse" hidden>Find unused cookies</button>
+      <button class="btn" id="refresh">Refresh</button>
+      <button class="btn" id="export">Export as JSON</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="gate card" id="gate" hidden>
+      <h2>Cookie Keeper needs to be able to read your cookies</h2>
+      <p class="muted">That is the whole feature — without it there is nothing to show. It will ask for:</p>
+      <ul class="perms">
+        <li><code>cookies</code> — read and delete cookies</li>
+        <li><code>host access</code> — Chrome ties cookie access to site access, so reading cookies for every site needs it</li>
+      </ul>
+      <p class="muted small">Nothing is uploaded anywhere: there is no server, no account and no analytics in this extension, and no code that sends anything.</p>
+      <button class="btn primary" id="allow">Allow cookie access</button>
+      <p class="status" id="gate-status"></p>
+    </section>
+
+    <section id="report" hidden>
+      <div class="stats" id="stats"></div>
+
+      <div class="filters card">
+        <input type="search" id="search" placeholder="Search name, domain or reason…" autocomplete="off">
+        <div class="chips" id="chips"></div>
+        <div class="sorts">
+          <label class="muted small">Sort</label>
+          <select id="sort">
+            <option value="severity">Most concerning</option>
+            <option value="size">Largest</option>
+            <option value="domain">Domain</option>
+            <option value="expiry">Expires soonest</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="split">
+        <section class="card list">
+          <div class="listhead">
+            <label class="check"><input type="checkbox" id="all"><span class="muted small" id="count">0 cookies</span></label>
+            <button class="btn danger" id="delete-selected" disabled>Delete selected</button>
+          </div>
+          <div class="tablewrap"><table id="table">
+            <thead><tr><th></th><th>Cookie</th><th>Domain</th><th>Flags</th><th class="num">Size</th><th class="num">Expires</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <p class="empty muted" id="empty" hidden>Nothing matches that.</p>
+        </section>
+
+        <aside class="card detail" id="detail">
+          <p class="muted">Pick a cookie to see exactly why it is flagged — every finding names its evidence.</p>
+        </aside>
+      </div>
+
+      <section class="card" id="repeats-card" hidden>
+        <h2>Names that appear across many domains</h2>
+        <p class="muted small">One cookie name on several sites is how a single company follows you around. Deleting these is the highest-value cleanup in this list.</p>
+        <div id="repeats"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    Cookie Keeper reads your browser's cookie store directly. When a cookie was <em>created</em> is not something a browser records — so "old" here means a far-off expiry, and "unused" means the domain is absent from your history. Nothing is sent anywhere.
+  </footer>
+  <script src="dashboard.js" type="module"></script>
+</body>
+</html>

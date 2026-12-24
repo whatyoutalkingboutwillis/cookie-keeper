@@ -1,0 +1,9 @@
+# Signing keys and packaged builds — never commit
+*.pem
+*.crx
+*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
